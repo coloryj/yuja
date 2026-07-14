@@ -1,0 +1,198 @@
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공정유자 - Fair Yuja Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game-container">
+    
+    <!-- [0. Start Screen] -->
+<div id="screen-start" class="screen active">
+    <img id="start-bg" src="start.png.png" alt="시작화면">
+
+    <button id="btn-start-game" class="play-hitbox"></button>
+</div>
+    <!-- [1. Baking Screen: Ingredients & Cooking] -->
+    <div id="screen-baking" class="screen">
+      <div class="header-bar">
+        <div class="header-title">
+          <span>단계 1: 유자빵 제작</span>
+          <span style="font-size: 16px; background-color: var(--color-primary-light); padding: 4px 10px; border-radius: 10px; border: 2px solid var(--color-text);">쿠킹</span>
+        </div>
+        <div class="header-desc" id="baking-instruction">각 질문에 맞는 알맞은 재료를 드래그하여 넣어주세요!</div>
+      </div>
+
+      <div class="baking-layout">
+        <!-- Ingredients Shelf -->
+        <div class="shelf-zone">
+          <div class="shelf-title" id="shelf-step-title">STEP 1 / 7</div>
+          <div class="shelf-question" id="shelf-step-question">밀가루를 골라 주세요!</div>
+          <div class="ingredients-grid" id="ingredients-shelf"></div>
+        </div>
+
+        <!-- Kitchen Workspace -->
+        <div class="workspace-zone">
+          <div class="shelf-title" style="width: 100%;">조리 공간</div>
+          
+          <div class="kitchen-object-container" id="kitchen-workspace">
+            
+            <!-- Feedback Bubble -->
+            <div id="baking-feedback-bubble" class="feedback-bubble" style="display: none;"></div>
+            
+            <!-- Mixing Bowl -->
+            <div id="mixing-bowl-obj" class="mixing-bowl" style="display: flex; transform: scale(1);">
+              <div class="bowl-fillings has-items" id="bowl-fillings-indicator">
+                <span class="fill-emojis">🥣</span>
+                <span class="fill-count">(0/7)</span>
+              </div>
+              <div class="mixing-bowl-face">
+                <div class="mixing-bowl-eyes">
+                  <div class="mixing-bowl-eye"></div>
+                  <div class="mixing-bowl-eye"></div>
+                </div>
+                <div class="mixing-bowl-mouth"></div>
+              </div>
+            </div>
+
+            <!-- Kneading Progress (shown after clicking Knead) -->
+            <div class="knead-progress-container" id="kneading-progress" style="display: none;">
+              <div class="knead-progress-bar" id="knead-bar"></div>
+              <div class="knead-progress-text">마우스를 비벼서 반죽하기! <span id="knead-percent">0%</span></div>
+            </div>
+
+            <!-- Oven Object (hidden initially) -->
+            <div id="oven-obj" class="oven-object" style="display: none;">
+              <div class="baking-timer" id="oven-timer">3초</div>
+              <div class="oven-top">
+                <div class="oven-dial"></div>
+                <div class="oven-dial"></div>
+              </div>
+              <div class="oven-window">
+                <div class="oven-glow"></div>
+                <div class="oven-baking-dough"></div>
+              </div>
+            </div>
+
+            <!-- Baking Result Overlay -->
+            <div class="baking-result-overlay" id="baking-result-panel" style="display: none;">
+              <div class="result-bread">
+                <div class="bread-shape" id="result-bread-shape">
+                  <div class="bread-face">
+                    <div class="bread-eyes">
+                      <div class="bread-eye"></div>
+                      <div class="bread-eye"></div>
+                    </div>
+                    <div class="bread-mouth"></div>
+                  </div>
+                  <div class="bread-blush left"></div>
+                  <div class="bread-blush right"></div>
+                </div>
+              </div>
+              <h2 class="baking-result-title" id="result-title">맛있는 남해 유자빵 성공!</h2>
+              <p class="baking-result-desc" id="result-desc">노릇노릇하고 귀여운 남해 유자빵이 완성되었어요!</p>
+              <div class="result-buttons">
+                <button id="btn-next-stage" class="btn-cute" style="display: none;">2단계: 기여도 정산하기 ➜</button>
+                <button id="btn-retry-baking" class="btn-cute" style="display: none;">🍋 다시 만들기</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Knead trigger button -->
+          <button id="btn-knead" class="btn-cute" style="width: 80%; display: inline-flex;" disabled="">🥣 반죽하기 (모든 재료 선택 필요)</button>
+        </div>
+      </div>
+    <div class="ingredient-card" data-id="strong_flour" style="background-color: rgb(247, 241, 227); width: 179.5px; height: 100px; position: absolute; left: 0px; top: 0px; transform: translate3d(53px, 274px, 0px);"><div class="ingredient-emoji">🌾</div><div class="ingredient-name">강력분</div></div><div class="ingredient-card" data-id="soft_flour" style="background-color: rgb(241, 231, 196); width: 179.5px; height: 100px; position: absolute; left: 0px; top: 0px; transform: translate3d(53px, 274px, 0px);"><div class="ingredient-emoji">🌾</div><div class="ingredient-name">박력분</div></div><div class="ingredient-card" data-id="rice_flour" style="background-color: rgb(236, 239, 241); width: 179.5px; height: 100px; position: absolute; left: 0px; top: 0px; transform: translate3d(35.548px, 596px, 0px);"><div class="ingredient-emoji">🍚</div><div class="ingredient-name">쌀가루</div></div><div class="ingredient-card" data-id="frying_flour" style="background-color: rgb(255, 249, 196); width: 179.5px; height: 100px; position: absolute; left: 0px; top: 0px; transform: translate3d(199.5px, 596px, 0px);"><div class="ingredient-emoji">🍤</div><div class="ingredient-name">튀김가루</div></div></div>
+
+    <!-- [2. Value Distribution Screen: Settle Revenue] -->
+    <div id="screen-distribution" class="screen">
+      <div class="header-bar">
+        <div class="header-title">
+          <span>단계 2: 가치 분배</span>
+          <span style="font-size: 16px; background-color: var(--color-accent-mint); padding: 4px 10px; border-radius: 10px; border: 2px solid var(--color-text);">수익 정산</span>
+        </div>
+        <div class="header-desc">
+          지폐를 캐릭터의 돈 바구니로 던져서 기여도에 따라 공정하게 나눠주세요! (남은 지폐: <span id="remaining-bills-count">10</span>장)
+        </div>
+      </div>
+
+      <div class="distribution-layout">
+        <!-- Money Source Pile -->
+        <div class="money-vault">
+          <div class="vault-title">수익금 금고 (100,000원)</div>
+          <div class="money-source-area" id="money-vault-area">
+            <!-- Generated dynamically with physics bills -->
+          </div>
+        </div>
+
+        <!-- Characters Grid -->
+        <div class="characters-scroll-container">
+          <div class="characters-grid" id="characters-grid-area">
+            <!-- Dynamic character templates generated by game.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer button to submit settlement -->
+      <div class="settle-footer">
+        <button id="btn-settle-complete" class="btn-cute" style="width: 50%;" disabled="">💰 정산 완료 (전액 분배 필요)</button>
+      </div>
+    </div>
+
+    <!-- [3. Result Screen: Receipt / Report] -->
+    <div id="screen-result" class="screen">
+      <div class="receipt-container" id="receipt-scroll">
+        <div class="receipt-header">
+          <div class="receipt-logo">🧾</div>
+          <h2 class="receipt-title">공정 가치 정산서</h2>
+          <p class="receipt-subtitle">공정유자 협동조합 정산 결과</p>
+        </div>
+        
+        <!-- Distributed values items -->
+        <div class="receipt-items" id="receipt-items-list">
+          <!-- Populated by game.js -->
+        </div>
+
+        <!-- Receipt Total -->
+        <div class="receipt-total">
+          <span>총 정산액</span>
+          <span id="receipt-total-sum">100,000원</span>
+        </div>
+
+        <!-- Educational Insight Box -->
+        <div class="fairtrade-tip-box">
+          <div class="fairtrade-tip-title">💡 공정무역 이야기</div>
+          <p id="fairtrade-analysis-text">
+            내가 나눈 배분 방식은 어떤가요? 실제 유통 산업에서는 유자 농민에게 돌아가는 가치가 전체의 8% 이하인 경우가 많습니다. 공정유자 게임을 통해 우리가 소비하는 다양한 간식의 뒤편에 숨은 공정한 분배와 상생의 중요성을 함께 기억해 주세요!
+          </p>
+        </div>
+      </div>
+
+      <div class="result-footer">
+        <button id="btn-restart-game" class="btn-cute">🔄 처음부터 다시 하기</button>
+      </div>
+    </div>
+
+    <!-- [How To Play Modal] -->
+    <div id="modal-howto" class="modal-overlay">
+      <div class="modal-card">
+        <h2 class="modal-title">🍋 게임 방법</h2>
+        <p class="modal-desc">여러분은 오늘 하루 유자빵 제빵사가 되어 최고의 남해 유자빵을 만들어야 합니다!
+
+유자빵을 만드는 과정에 따라 올바른 재료와 방법을 선택해 빵을 완성해 보세요. 모든 과정을 성공적으로 마치면 마지막으로 유자빵을 만드는 데 기여한 사람들에게 성과금을 공정하게 분배하는 미션이 기다리고 있습니다.
+
+과연 여러분은 맛있는 유자빵을 완성하고, 가장 공정한 선택까지 할 수 있을까요?</p>
+        <button id="btn-howto-start" class="btn-cute">🍞 시작하기!</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load scripts -->
+  <script src="antigravity.js"></script>
+  <script src="game.js"></script>
+
+
+</body></html>
